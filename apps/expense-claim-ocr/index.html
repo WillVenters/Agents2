@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Receipts to oneFinance claim lines</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Receipts to oneFinance claim lines</h1>
+    <p class="sub">Reads your receipts with OCR and drafts the expense lines for an LSE oneFinance Expenses Document.
+      You review every value, then enter the lines, tick the declaration and submit in oneFinance yourself.</p>
+    <p class="privacy">Receipts are read on this computer. Nothing is uploaded and nothing is sent to oneFinance.</p>
+  </header>
+
+  <main>
+    <section class="card" id="step-header">
+      <h2><span class="num">1</span> Claim header</h2>
+      <div class="grid2">
+        <label>Description (purpose of the claim)
+          <input id="hdr-description" type="text" maxlength="60" placeholder="e.g. Newcastle Research Trip">
+          <small>oneFinance copies this into Reason (guide p. 4).</small>
+        </label>
+        <fieldset>
+          <legend>Ledger you will charge</legend>
+          <label class="inline"><input type="radio" name="ledger" value="GL" checked> GL (departmental budget)</label>
+          <label class="inline"><input type="radio" name="ledger" value="PJ"> PJ (research grant or personal research allowance)</label>
+          <small>Sets "Charged to Project Ledger?" to Y or N on every line (p. 12). Enter your own cost centre
+            and ledger code in the Default Dissection in oneFinance (pp. 5–8); this app keeps no code list.</small>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="card" id="step-receipts">
+      <h2><span class="num">2</span> Add receipts</h2>
+      <div id="drop" class="drop" tabindex="0">
+        <p><strong>Drop receipt photos or PDFs here</strong>, or <label class="link">choose files<input id="file-input" type="file" accept="image/*,application/pdf" multiple hidden></label>.</p>
+        <p class="hint">JPG, PNG, WebP or PDF. One receipt per file. Flat, well-lit photos read best.</p>
+      </div>
+      <div class="row">
+        <button id="add-manual" type="button" class="secondary">Add a line without a receipt (e.g. mileage)</button>
+        <span id="ocr-status" class="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="card" id="step-review">
+      <h2><span class="num">3</span> Review the proposed lines</h2>
+      <p class="hint">Amber fields were guessed or not found on the receipt. Fields under "You must add" are judgements
+        the guide leaves to the claimant.</p>
+      <div id="lines"><p class="empty">No lines yet.</p></div>
+      <div id="totals" class="totals"></div>
+    </section>
+
+    <section class="card" id="step-export">
+      <h2><span class="num">4</span> Take the lines into oneFinance</h2>
+      <div class="row wrap">
+        <button id="dl-csv" type="button">Download CSV</button>
+        <button id="dl-json" type="button" class="secondary">Download claim pack (JSON)</button>
+        <button id="dl-receipts" type="button" class="secondary">Download renamed receipts</button>
+        <button id="show-sheet" type="button" class="secondary">Show entry sheet</button>
+        <button id="mark-claimed" type="button" class="secondary">Mark these receipts as claimed</button>
+      </div>
+      <div id="sheet" class="sheet" hidden></div>
+      <ol class="handover">
+        <li>Sign in at lse.t1cloud.com, open <em>My Travel &amp; Expenses</em> and create an Expenses Document (pp. 2–3).</li>
+        <li>Enter the header: Description, and your cost centre and ledger code in the Default Dissection (pp. 4–8).</li>
+        <li>Add one line per row of the entry sheet. Attach each receipt in the <em>line's own</em> Attachments
+          section, never the document's Attachments pane, which causes an error (p. 15).</li>
+        <li>Complete anything listed under "Still to do", check foreign-currency rates (pp. 20–21), and review every line.</li>
+        <li>Tick the declaration yourself and press Submit. A submitted claim cannot be recalled (pp. 4, 33, 44).</li>
+      </ol>
+      <p class="hint">Page numbers refer to LSE Finance, <em>Making an Expense Claim – Full Guide</em> (3 December 2019),
+        the latest guide available. Check codes and screens against the live system.</p>
+    </section>
+  </main>
+
+  <dialog id="preview-dialog"><img alt="Receipt preview"><form method="dialog"><button>Close</button></form></dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
