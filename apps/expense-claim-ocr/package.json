@@ -1,0 +1,12 @@
+{
+  "name": "expense-claim-ocr",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Browser app that reads receipts with OCR and drafts LSE oneFinance expense claim lines for the claimant to review",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test tests/parser.test.mjs"
+  },
+  "license": "MIT"
+}
